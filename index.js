@@ -34,6 +34,7 @@
     "hero.lede": "Copper — лаунчер, который позволяет играть в Minecraft: Java Edition на Android с модами, шейдерами и почти любой версией игры.",
     "hero.download": "Скачать", "hero.source": "Исходный код",
     "hero.sub": "На базе PojavLauncher и MojoLauncher · Лицензия LGPLv3",
+    "stats.stars": "Звёзд", "stats.downloads": "Загрузок",
     "about.kicker": "О лаунчере", "about.title": "Настоящий Java Edition без ПК",
     "about.lede": "Copper запускает полноценный Minecraft: Java Edition на Android — быстро, удобно и с полной поддержкой модов.",
     "about.what": "Что такое Copper?",
@@ -97,6 +98,7 @@
     var tb = $("#themeBtn"); if (tb) tb.setAttribute("aria-label", tr("js.theme"));
     updateHeroBadge();
     renderRelease();
+    renderStats();
   }
   (function initLang() {
     var saved = store("copper.lang");
@@ -471,7 +473,110 @@
     });
   }
 
+  /* ----------------------------------------------------- GitHub stats
+     Hero counters: repo stars + total downloads of every release asset. On each
+     visit the numbers count up from 0 to the live values. Cached for 5 minutes;
+     if GitHub can't be reached (rate limit, offline) a counter shows "—". */
+  var STATS_KEY = "copper.stats.v1";
+  var STAR_API = "https://api.github.com/repos/" + REPO;
+  var REL_API = STAR_API + "/releases?per_page=100&page=";
+  var statVals = { stars: null, downloads: null };    // latest real values
+  var statShown = { stars: 0, downloads: 0 };         // what is on screen right now
+  var statFrame = {}, statInflight = null, statLast = 0;
+
+  function fmtNum(n) {
+    try { return new Intl.NumberFormat(lang).format(n); } catch (e) { return String(n); }
+  }
+  function cap(k) { return k.charAt(0).toUpperCase() + k.slice(1); }
+  function paintStat(k, n) {
+    var cur = $("#stat" + cap(k)); if (cur) cur.textContent = fmtNum(n);
+  }
+  function labelStat(k) {          // final value: reserves width + screen-reader text
+    var v = statVals[k], t = v == null ? "—" : fmtNum(v);
+    var max = $("#stat" + cap(k) + "Max"), sr = $("#stat" + cap(k) + "Sr");
+    if (max) max.textContent = t;
+    if (sr) sr.textContent = t;
+  }
+  function renderStats() {         // re-format after a language change (no animation)
+    ["stars", "downloads"].forEach(function (k) {
+      labelStat(k);
+      if (statVals[k] != null) paintStat(k, statShown[k]);
+    });
+  }
+  function failStat(k) {
+    var el = $("#stat" + cap(k)); if (el) el.textContent = "—";
+    labelStat(k);
+  }
+  function countTo(k, to) {
+    if (statFrame[k]) cancelAnimationFrame(statFrame[k]);
+    var from = statShown[k] || 0;
+    var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    labelStat(k);
+    if (still || !window.requestAnimationFrame || from === to) { statShown[k] = to; paintStat(k, to); return; }
+    var dur = from === 0 ? 1800 : 600, t0 = null;
+    function step(t) {
+      if (t0 === null) t0 = t;
+      var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);   // ease-out cubic
+      statShown[k] = Math.round(from + (to - from) * e);
+      paintStat(k, statShown[k]);
+      statFrame[k] = p < 1 ? requestAnimationFrame(step) : 0;
+    }
+    statFrame[k] = requestAnimationFrame(step);
+  }
+  function setStat(k, v) { statVals[k] = v; countTo(k, v); }
+
+  function getJson(url) {
+    return fetch(url, { headers: { Accept: "application/vnd.github+json" } })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
+  }
+  function allReleases(page, acc) {
+    return getJson(REL_API + page).then(function (list) {
+      list = Array.isArray(list) ? list : [];
+      acc = acc.concat(list);
+      return (list.length === 100 && page < 5) ? allReleases(page + 1, acc) : acc;
+    });
+  }
+  function sumDownloads(list) {
+    var n = 0;
+    list.forEach(function (r) { (r.assets || []).forEach(function (a) { n += a.download_count || 0; }); });
+    return n;
+  }
+  function refreshStats() {
+    if (statInflight) return statInflight;
+    if (!window.fetch) { ["stars", "downloads"].forEach(function (k) { if (statVals[k] == null) failStat(k); }); return Promise.resolve(); }
+    var jobs = [
+      getJson(STAR_API).then(function (d) { return typeof d.stargazers_count === "number" ? d.stargazers_count : Promise.reject(); }),
+      allReleases(1, []).then(sumDownloads)
+    ];
+    statInflight = Promise.all(["stars", "downloads"].map(function (k, i) {
+      return jobs[i].then(function (v) { setStat(k, v); return true; },
+                          function () { if (statVals[k] == null) failStat(k); return false; });
+    })).then(function (ok) {
+      if (ok[0] || ok[1]) {
+        statLast = Date.now();
+        store(STATS_KEY, JSON.stringify({ at: statLast, stars: statVals.stars, downloads: statVals.downloads }));
+      }
+    }).then(function () { statInflight = null; });
+    return statInflight;
+  }
+  function loadStats() {
+    var cached = null;
+    try { cached = JSON.parse(store(STATS_KEY)); } catch (e) {}
+    if (cached && (typeof cached.stars === "number" || typeof cached.downloads === "number")) {
+      if (typeof cached.stars === "number") setStat("stars", cached.stars);
+      if (typeof cached.downloads === "number") setStat("downloads", cached.downloads);
+      statLast = cached.at || 0;
+      if (Date.now() - statLast < TTL) return;
+    }
+    refreshStats();
+  }
+  setInterval(function () { if (!document.hidden) refreshStats(); }, TTL);
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden && Date.now() - statLast > TTL) refreshStats();
+  });
+
   /* ----------------------------------------------------------- Boot */
   applyLang(lang);
   loadReleases();
+  loadStats();
 })();
