@@ -25,3 +25,14 @@ No build step. Open `index.html` in a browser, or serve the folder with any stat
 ## Credits
 
 Design inspired by [PixelPlayer Web](https://pixelplayer.netlify.app) ([PixelPlayer](https://github.com/PixelPlayerHQ/PixelPlayer)). Launcher and third-party credits are listed on the site's Credits section.
+
+## Wiki
+
+The wiki lives in `wiki/` and is generated from the Markdown files in `content/`.
+
+```
+pip install markdown
+python tools/build.py
+```
+
+Edit `content/`, run the build and commit both `content/` and `wiki/`. See `content/contribute/website.md` for the rules.

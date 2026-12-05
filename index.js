@@ -28,7 +28,7 @@
      English lives in the HTML. Missing keys fall back to English. */
   var RU = {
     "nav.home": "Главная", "nav.features": "Возможности", "nav.screenshots": "Скриншоты",
-    "nav.wiki": "Вики", "nav.faq": "FAQ", "nav.get": "Скачать",
+    "nav.wiki": "Вики", "nav.changelog": "Изменения", "wiki.more": "Открыть всю вики", "nav.faq": "FAQ", "nav.get": "Скачать",
     "hero.badge": "Бесплатный и открытый",
     "hero.title1": "Minecraft: Java", "hero.title2": "прямо у тебя в кармане.",
     "hero.lede": "Copper — лаунчер, который позволяет играть в Minecraft: Java Edition на Android с модами, шейдерами и почти любой версией игры.",
@@ -44,12 +44,16 @@
     "features.kicker": "Возможности", "features.title": "Всё, что нужно для комфортной игры",
     "features.lede": "Гибкая настройка, встроенный каталог контента и продуманный интерфейс для игры на телефоне.",
     "f.ui.t": "Гибкий интерфейс", "f.ui.p": "Ставьте свои обои (включая живые .mp4 и .gif), выбирайте цветовые темы и играйте в альбомном режиме.",
-    "f.browse.t": "Каталог контента", "f.browse.p": "Ищите, скачивайте и обновляйте моды, ресурспаки и шейдеры с Modrinth и CurseForge прямо в приложении.",
-    "f.packs.t": "Импорт сборок", "f.packs.p": "Устанавливайте готовые сборки форматов .mrpack и CurseForge .zip в пару нажатий.",
-    "f.inst.t": "Изолированные сборки", "f.inst.p": "Каждый экземпляр хранит свои файлы отдельно — моды и настройки из разных сборок не конфликтуют друг с другом.",
+    "f.browse.t": "Каталог контента", "f.browse.p": "Ищите, скачивайте и обновляйте моды, сборки, ресурспаки, шейдеры, датапаки и миры с Modrinth и CurseForge прямо в приложении.",
+    "f.packs.t": "Импорт и экспорт сборок", "f.packs.p": "Устанавливайте сборки .mrpack и CurseForge .zip в пару нажатий и экспортируйте свои экземпляры в .mrpack.",
+    "f.inst.t": "Изолированные сборки", "f.inst.p": "Каждый экземпляр хранит свои файлы отдельно, имеет свою иконку и ярлык на главном экране. Fabric, Quilt, Forge и NeoForge ставятся прямо в лаунчере.",
     "f.logs.t": "Быстрая отправка логов", "f.logs.p": "Загружайте логи на mclo.gs в один клик прямо из Copper или делитесь ими в виде файла.",
-    "f.skins.t": "Менеджер скинов", "f.skins.p": "Меняйте и настраивайте скины своего аккаунта Microsoft, не выходя из лаунчера.",
-    "f.render.t": "Рендереры на выбор", "f.render.p": "Holy GL4ES, LTW, MobileGlues и другие — подберите оптимальный вариант под своё железо и моды.",
+    "f.skins.t": "Менеджер скинов", "f.skins.p": "Управляйте скинами и плащами аккаунтов Microsoft и локальных аккаунтов с 3D-превью. Для Ely.by открывается ely.by/skins.",
+    "f.render.t": "Рендереры на выбор", "f.render.p": "Holy GL4ES, LTW, MobileGlues, SFPEW, Zink, ANGLE и плагины рендереров — подберите вариант под своё железо и моды.",
+    "f.tiles.t": "Плитки главного экрана", "f.tiles.p": "Двигайте плитки, меняйте их размер и делитесь своей раскладкой в виде файла. Доступно в ночных сборках.",
+    "f.cursor.t": "Свой курсор", "f.cursor.p": "Загрузите указатель в формате PNG, CUR или ANI, сотрите фон и проверьте его до игры.",
+    "f.files.t": "Системные окна выбора файлов", "f.files.p": "Моды, открывающие диалоги выбора файлов, получают файловый менеджер Android и могут импортировать и экспортировать файлы прямо в игре.",
+    "f.runtime.t": "Менеджер Java", "f.runtime.p": "Скачивайте Java 17, 21 или 25 прямо в лаунчере, когда это нужно версии, или добавляйте свою среду.",
     "f.every.t": "Почти любая версия", "f.every.p": "От классической rd-132211 до новейших снапшотов 26.x, включая версии Combat Test.",
     "shots.kicker": "Скриншоты", "shots.title": "Как это выглядит",
     "shots.lede": "Главный экран, экземпляры, поиск модов, скины и плащи, шейдеры, настройки оформления и отправка логов.",
@@ -155,7 +159,7 @@
   /* ------------------------------------------------------ Scroll spy */
   var links = $$("#navLinks a");
   var byId = {};
-  links.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
+  links.forEach(function (a) { var hr = a.getAttribute("href"); if (hr.charAt(0) === "#") byId[hr.slice(1)] = a; });
   function setCurrent(id) {
     links.forEach(function (a) {
       if (byId[id] === a) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
@@ -216,6 +220,7 @@
   function closeDialog(d) { if (!d || !d.open) return; if (d.close) d.close(); else d.removeAttribute("open"); }
   var dlg = $("#dlDialog");
   if (dlg) {
+    if (location.hash === "#download") openDialog(dlg);
     $$("[data-open-dialog]").forEach(function (b) {
       b.addEventListener("click", function () {
         openDialog(dlg);
