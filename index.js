@@ -28,7 +28,7 @@
      English lives in the HTML. Missing keys fall back to English. */
   var RU = {
     "nav.home": "Главная", "nav.features": "Возможности", "nav.screenshots": "Скриншоты",
-    "nav.wiki": "Вики", "nav.changelog": "Изменения", "wiki.more": "Открыть всю вики", "nav.faq": "FAQ", "nav.get": "Скачать",
+    "nav.wiki": "Вики", "nav.changelog": "Изменения", "wiki.more": "Открыть всю вики", "nav.faq": "FAQ", "nav.renderers": "Рендереры", "nav.get": "Скачать",
     "hero.badge": "Бесплатный и открытый",
     "hero.title1": "Minecraft: Java", "hero.title2": "прямо у тебя в кармане.",
     "hero.lede": "Copper — лаунчер, который позволяет играть в Minecraft: Java Edition на Android с модами, шейдерами и почти любой версией игры.",

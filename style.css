@@ -707,3 +707,30 @@ html:has(dialog[open]) { overflow: hidden; }
 .copy-btn { position: absolute; top: 0.5rem; right: 0.5rem; padding: 0.25rem 0.625rem; border: 0; border-radius: var(--r-full); background: var(--c-primary-container); color: var(--c-on-primary-container); font: 600 0.75rem var(--font, inherit); cursor: pointer; opacity: 0; transition: opacity var(--ease-fast); }
 .md pre:hover .copy-btn, .copy-btn:focus-visible { opacity: 1; }
 @media (hover: none) { .copy-btn { opacity: 1; } }
+
+/* ===================================================================
+   Renderer plugins page
+   =================================================================== */
+.rp { padding-top: 2rem; }
+.rp-how h2 { margin-bottom: 1rem; }
+.rp-steps { margin-bottom: 1.25rem; }
+.rp-status { margin: 1rem 0 0; min-height: 1.4em; }
+.rp-h { margin: 2.5rem 0 1rem; }
+.rp-grid { display: grid; gap: 0.5rem; grid-template-columns: 1fr; }
+@media (min-width: 44rem) { .rp-grid { grid-template-columns: repeat(2, 1fr); } }
+.rp-card {
+  display: flex; flex-direction: column; gap: 0.75rem; padding: 1.5rem;
+  border-radius: var(--r-xl); background: var(--c-surface-container);
+  transition: border-radius var(--spring-fast), background-color var(--ease-fast);
+}
+.rp-card:hover { border-radius: var(--r-md); background: var(--c-surface-high); }
+.rp-card__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; }
+.rp-card h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.25; }
+.rp-card p { color: var(--c-on-surface-variant); font-size: 0.9375rem; }
+.rp-tags { display: flex; flex-wrap: wrap; gap: 0.375rem; }
+.rp-ver { font-size: 0.8125rem; font-weight: 560; color: var(--c-on-surface-variant); margin-top: auto; overflow-wrap: anywhere; }
+.rp-card__foot { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.rp-builtins { display: grid; gap: 0.625rem; }
+.rp-builtins li { display: flex; flex-direction: column; gap: 0.125rem; }
+@media (min-width: 44rem) { .rp-builtins li { flex-direction: row; gap: 1rem; align-items: baseline; } .rp-builtins li b { min-width: 12rem; } }
+.rp-builtins li span { color: var(--c-on-surface-variant); font-size: 0.9375rem; }

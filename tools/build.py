@@ -290,7 +290,7 @@ def main():
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(page_html(p, pages, seq), encoding="utf-8")
     (OUT / "index.html").write_text(hub_html(pages), encoding="utf-8")
-    urls = [BASE_URL + "index.html", BASE_URL + "wiki/index.html"] + [BASE_URL + "wiki/" + p["out"] for p in pages]
+    urls = [BASE_URL + "index.html", BASE_URL + "renderers.html", BASE_URL + "wiki/index.html"] + [BASE_URL + "wiki/" + p["out"] for p in pages]
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")

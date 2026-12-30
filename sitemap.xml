@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://copperlauncher.github.io/index.html</loc></url>
+  <url><loc>https://copperlauncher.github.io/renderers.html</loc></url>
   <url><loc>https://copperlauncher.github.io/wiki/index.html</loc></url>
   <url><loc>https://copperlauncher.github.io/wiki/about/devices.html</loc></url>
   <url><loc>https://copperlauncher.github.io/wiki/about/legal.html</loc></url>
@@ -35,6 +36,7 @@
   <url><loc>https://copperlauncher.github.io/wiki/features/graphics.html</loc></url>
   <url><loc>https://copperlauncher.github.io/wiki/features/instances-and-loaders.html</loc></url>
   <url><loc>https://copperlauncher.github.io/wiki/features/logs-and-sharing.html</loc></url>
+  <url><loc>https://copperlauncher.github.io/wiki/features/renderer-plugins.html</loc></url>
   <url><loc>https://copperlauncher.github.io/wiki/features/skin-manager.html</loc></url>
   <url><loc>https://copperlauncher.github.io/wiki/getting-started/build-from-source.html</loc></url>
   <url><loc>https://copperlauncher.github.io/wiki/getting-started/community.html</loc></url>

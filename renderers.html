@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Renderer plugins - Copper</title>
+<meta name="description" content="Every renderer plugin for Pojav-based launchers, Zalith Launcher and Fold Craft Launcher (FCL): what each one does, which launcher it fits, and a download button that always grabs its latest release.">
+<meta name="theme-color" content="#c05836">
+<meta property="og:title" content="Renderer plugins - Copper">
+<meta property="og:description" content="MobileGlues, LTW, Krypton Wrapper, Holy GL4ES, Zink, VirGL, Freedreno, Mesa, ANGLE and more — with instant latest-release downloads.">
+<meta property="og:image" content="images/logo.webp">
+<link rel="icon" type="image/webp" href="images/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@300..800&display=swap">
+<script>
+  document.documentElement.classList.add("js");
+  try { var t = localStorage.getItem("copper.theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== SVG sprite: icons (Material-style, 24px) ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></symbol>
+    <symbol id="i-open" viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></symbol>
+    <symbol id="i-extension" viewBox="0 0 24 24"><path d="M20.5 11H19V7c0-1.1-.9-2-2-2h-4V3.5C13 2.12 11.88 1 10.5 1S8 2.12 8 3.5V5H4c-1.1 0-1.99.9-1.99 2v3.8H3.5c1.49 0 2.7 1.21 2.7 2.7s-1.21 2.7-2.7 2.7H2V20c0 1.1.9 2 2 2h3.8v-1.5c0-1.49 1.21-2.7 2.7-2.7 1.49 0 2.7 1.21 2.7 2.7V22H17c1.1 0 2-.9 2-2v-4h1.5c1.38 0 2.5-1.12 2.5-2.5S21.88 11 20.5 11z"/></symbol>
+    <symbol id="i-github" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM2 13h2a1 1 0 0 0 0-2H2a1 1 0 0 0 0 2zm18 0h2a1 1 0 0 0 0-2h-2a1 1 0 0 0 0 2zM11 2v2a1 1 0 0 0 2 0V2a1 1 0 0 0-2 0zm0 18v2a1 1 0 0 0 2 0v-2a1 1 0 0 0-2 0zM5.99 4.58a1 1 0 0 0 1.41 1.41l1.06 1.06a1 1 0 0 0 1.41-1.41L5.99 4.58zm12.37 12.37a1 1 0 0 0-1.41 1.41l1.06 1.06a1 1 0 0 0 1.41-1.41l-1.06-1.06zm1.06-10.96a1 1 0 0 0-1.41-1.41l-1.06 1.06a1 1 0 0 0 1.41 1.41l1.06-1.06zM7.05 18.36a1 1 0 0 0-1.41 1.41l1.06 1.06a1 1 0 0 0 1.41-1.41l1.06-1.06z"/></symbol>
+    <symbol id="i-tune" viewBox="0 0 24 24"><path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="top-nav">
+  <a class="brand layer" href="index.html" aria-label="Copper Launcher — home">
+    <img src="images/logo.webp" alt="" width="36" height="36">
+    <span>Copper</span>
+  </a>
+  <nav class="nav__links" aria-label="Main">
+    <a class="layer" href="index.html">Home</a>
+    <a class="layer" href="index.html#features">Features</a>
+    <a class="layer" href="wiki/index.html">Wiki</a>
+    <a class="layer" href="index.html#faq">FAQ</a>
+    <a class="layer" href="renderers.html" aria-current="true">Renderers</a>
+    <a class="layer" href="wiki/changelog.html">Changelog</a>
+  </nav>
+  <div class="nav__actions">
+    <button class="btn btn--icon btn--sm layer" id="themeBtn" type="button" aria-label="Toggle dark mode">
+      <svg class="icon" id="themeIconMoon" aria-hidden="true"><use href="#i-moon"/></svg>
+      <svg class="icon" id="themeIconSun" aria-hidden="true" hidden><use href="#i-sun"/></svg>
+    </button>
+    <a class="btn btn--filled btn--sm nav__get" href="index.html#download">
+      <svg class="icon icon-sm" aria-hidden="true"><use href="#i-download"/></svg><span>Get app</span>
+    </a>
+  </div>
+</header>
+
+<main id="main" class="wrap rp">
+  <div class="section-head reveal in">
+    <span class="kicker"><svg class="icon" aria-hidden="true"><use href="#i-extension"/></svg><span>Renderer plugins</span></span>
+    <h1 class="headline">Every renderer plugin, one page</h1>
+    <p class="lede">Renderer plugins for Pojav-based launchers (PojavLauncher, MojoLauncher, Copper and forks), Zalith Launcher and Fold Craft Launcher (FCL). Each download below resolves to that project's <b>latest GitHub release</b> the moment you tap it — no stale links.</p>
+  </div>
+
+  <div class="panel rp-how">
+    <h2 class="title-lg">How to install one</h2>
+    <ol class="steps steps--sm rp-steps">
+      <li><div><p>Tap <b>Download latest</b> on a card below. You get a plugin <code class="inline-code">.apk</code> from the project's official GitHub release.</p></div></li>
+      <li><div><p>Install the APK like any other app (allow installs from your browser/files app if Android asks).</p></div></li>
+      <li><div><p>Open your launcher's renderer list (<b>Settings → Video and renderer</b> in Copper). Working plugins show up as <b>Plugin: name</b> — pick it and launch.</p></div></li>
+    </ol>
+    <p class="note">Copper already ships Holy GL4ES, LTW, MobileGlues, Zink, Freedreno, Mesa and SFPEW built in, and loads Zalith/FCL-format plugin APKs. Zalith Launcher 2 and FCL ship their own built-ins too (including FCL's VGPU for old versions) — you only need a plugin below for a renderer your launcher doesn't bundle, or to try a newer build than the bundled one.</p>
+  </div>
+
+  <p class="note rp-status" id="rpStatus" role="status">Resolving latest releases…</p>
+
+  <section aria-labelledby="rp-main-title">
+    <h2 class="title-lg rp-h" id="rp-main-title">Plugin downloads</h2>
+    <div class="rp-grid" id="rpGrid">
+
+      <article class="rp-card" data-repo="MobileGL-Dev/MobileGlues-release" data-asset="^MobileGlues_.*\.apk$" data-fallback-asset="\.apk$">
+        <div class="rp-card__head"><h3>MobileGlues</h3><span class="range">GL → GLES 3.2</span></div>
+        <p>“(On) Mobile, GL uses ES”: translates desktop OpenGL to the phone's OpenGL ES 3.2. Nearly GL4ES-fast with much better compatibility — Sodium, Iris and select shader packs, plus its own settings screen (shader cache, extensions, multidraw, ANGLE fixes).</p>
+        <ul class="rp-tags"><li class="chip chip--round">1.17 → latest</li><li class="chip chip--round">FCL · Zalith · Pojav-style</li></ul>
+        <p class="rp-ver" data-rp-ver>Latest release: …</p>
+        <div class="rp-card__foot">
+          <a class="btn btn--filled btn--sm" data-rp-download target="_blank" rel="noopener noreferrer" href="https://github.com/MobileGL-Dev/MobileGlues-release/releases/latest"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-download"/></svg><span>Download latest</span></a>
+          <a class="btn btn--text btn--sm" target="_blank" rel="noopener noreferrer" href="https://github.com/MobileGL-Dev/MobileGlues-release"><svg class="icon icon-sm" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-github"/></svg><span>Source</span></a>
+        </div>
+      </article>
+
+      <article class="rp-card" data-repo="csf0304/LTWRenderer" data-asset="\.apk$" data-fallback-asset="\.apk$">
+        <div class="rp-card__head"><h3>LTW — Large Thin Wrapper</h3><span class="range">GL3 on GLES 3</span></div>
+        <p>MojoLauncher's renderer: a thin OpenGL 3.x layer over OpenGL ES 3.0. Close to GL4ES in speed with great mod and shader compatibility on 1.17+. This build targets Zalith Launcher; FCL builds of LTW ship in the FCLRendererPlugin release below.</p>
+        <ul class="rp-tags"><li class="chip chip--round">1.17 → latest</li><li class="chip chip--round">Zalith · FCL · Pojav-style</li></ul>
+        <p class="rp-ver" data-rp-ver>Latest release: …</p>
+        <div class="rp-card__foot">
+          <a class="btn btn--filled btn--sm" data-rp-download target="_blank" rel="noopener noreferrer" href="https://github.com/csf0304/LTWRenderer/releases/latest"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-download"/></svg><span>Download latest</span></a>
+          <a class="btn btn--text btn--sm" target="_blank" rel="noopener noreferrer" href="https://github.com/MojoLauncher/LTW"><svg class="icon icon-sm" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-github"/></svg><span>Upstream LTW</span></a>
+        </div>
+      </article>
+
+      <article class="rp-card" data-repo="BZLZHH/NG-GL4ES" data-asset="\.apk$" data-fallback-asset="\.apk$">
+        <div class="rp-card__head"><h3>Krypton Wrapper (NG-GL4ES)</h3><span class="range">Next-gen GL4ES</span></div>
+        <p>A next-generation GL4ES fork: exposes more advanced OpenGL features, handles more demanding shaders, and runs Sodium even on 1.16.5. Supports almost every Minecraft version. Upstream publishes source releases — most launchers bundle it built-in.</p>
+        <ul class="rp-tags"><li class="chip chip--round">All versions</li><li class="chip chip--round">FCL · Zalith · Pojav-style</li></ul>
+        <p class="rp-ver" data-rp-ver>Latest release: …</p>
+        <div class="rp-card__foot">
+          <a class="btn btn--filled btn--sm" data-rp-download target="_blank" rel="noopener noreferrer" href="https://github.com/BZLZHH/NG-GL4ES/releases/latest"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-download"/></svg><span>Download latest</span></a>
+          <a class="btn btn--text btn--sm" target="_blank" rel="noopener noreferrer" href="https://github.com/BZLZHH/NG-GL4ES"><svg class="icon icon-sm" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-github"/></svg><span>Source</span></a>
+        </div>
+      </article>
+
+      <article class="rp-card" data-repo="ShirosakiMio/FCLRendererPlugin" data-asset="^Legacy\.Holy\.GL4ES\.apk$" data-fallback-asset="Holy">
+        <div class="rp-card__head"><h3>Holy GL4ES</h3><span class="range">GL 2.1 · fast</span></div>
+        <p>The famous lightweight GL4ES fork: converts desktop GL shaders on the fly and gives top raw FPS on vanilla and OptiFine. Limited mod/shader compatibility and no support for Minecraft 1.21.6+. Packaged here as the legacy FCL plugin APK.</p>
+        <ul class="rp-tags"><li class="chip chip--round">Up to 1.21.4/1.21.5</li><li class="chip chip--round">FCL · Pojav-style</li></ul>
+        <p class="rp-ver" data-rp-ver>Latest release: …</p>
+        <div class="rp-card__foot">
+          <a class="btn btn--filled btn--sm" data-rp-download target="_blank" rel="noopener noreferrer" href="https://github.com/ShirosakiMio/FCLRendererPlugin/releases/latest"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-download"/></svg><span>Download latest</span></a>
+          <a class="btn btn--text btn--sm" target="_blank" rel="noopener noreferrer" href="https://github.com/FCL-Team/Holy-GL4ES"><svg class="icon icon-sm" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-github"/></svg><span>Source</span></a>
+        </div>
+      </article>
+
+      <article class="rp-card" data-repo="ShirosakiMio/FCLRendererPlugin" data-asset="^GL4ES\.Plus\.apk$" data-fallback-asset="Plus">
+        <div class="rp-card__head"><h3>GL4ES Plus</h3><span class="range">GL4ES variant</span></div>
+        <p>An enhanced GL4ES build distributed as an FCL renderer plugin — the alternative to stock Holy GL4ES when you want the GL4ES speed profile in a plugin package your launcher can load externally.</p>
+        <ul class="rp-tags"><li class="chip chip--round">FCL plugin format</li><li class="chip chip--round">Pojav-style</li></ul>
+        <p class="rp-ver" data-rp-ver>Latest release: …</p>
+        <div class="rp-card__foot">
+          <a class="btn btn--filled btn--sm" data-rp-download target="_blank" rel="noopener noreferrer" href="https://github.com/ShirosakiMio/FCLRendererPlugin/releases/latest"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-download"/></svg><span>Download latest</span></a>
+          <a class="btn btn--text btn--sm" target="_blank" rel="noopener noreferrer" href="https://github.com/ShirosakiMio/FCLRendererPlugin"><svg class="icon icon-sm" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-github"/></svg><span>All FCL plugins</span></a>
+        </div>
+      </article>
+
+      <article class="rp-card" data-repo="ShirosakiMio/FCLRendererPlugin" data-asset="^Zink\.Mesa25\.apk$" data-fallback-asset="Zink">
+        <div class="rp-card__head"><h3>Zink (Mesa 25)</h3><span class="range">GL on Vulkan</span></div>
+        <p>Mesa's Zink: implements desktop OpenGL on top of Vulkan. Widest compatibility of any renderer here — almost every mod and shader pack runs — but it is very slow. Needs a working Vulkan driver; Adreno users can pair it with Turnip.</p>
+        <ul class="rp-tags"><li class="chip chip--round">All versions</li><li class="chip chip--round">Needs Vulkan</li></ul>
+        <p class="rp-ver" data-rp-ver>Latest release: …</p>
+        <div class="rp-card__foot">
+          <a class="btn btn--filled btn--sm" data-rp-download target="_blank" rel="noopener noreferrer" href="https://github.com/ShirosakiMio/FCLRendererPlugin/releases/latest"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-download"/></svg><span>Download latest</span></a>
+          <a class="btn btn--text btn--sm" target="_blank" rel="noopener noreferrer" href="https://gitlab.freedesktop.org/mesa/mesa"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-open"/></svg><span>Mesa upstream</span></a>
+        </div>
+      </article>
+
+      <article class="rp-card" data-repo="GoyDevv/IronizedZink" data-asset="\.apk$" data-fallback-asset="\.apk$">
+        <div class="rp-card__head"><h3>Ironized Zink</h3><span class="range">Community Zink</span></div>
+        <p>A community Zink (Mesa OpenGL-over-Vulkan) renderer plugin for Zalith Launcher 2 and FCL, shipped with presets and tuning knobs on top of the stock Mesa Zink build.</p>
+        <ul class="rp-tags"><li class="chip chip--round">Zalith 2 · FCL</li><li class="chip chip--round">Needs Vulkan</li></ul>
+        <p class="rp-ver" data-rp-ver>Latest release: …</p>
+        <div class="rp-card__foot">
+          <a class="btn btn--filled btn--sm" data-rp-download target="_blank" rel="noopener noreferrer" href="https://github.com/GoyDevv/IronizedZink/releases/latest"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-download"/></svg><span>Download latest</span></a>
+          <a class="btn btn--text btn--sm" target="_blank" rel="noopener noreferrer" href="https://github.com/GoyDevv/IronizedZink"><svg class="icon icon-sm" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-github"/></svg><span>Source</span></a>
+        </div>
+      </article>
+
+      <article class="rp-card" data-repo="ShirosakiMio/FCLRendererPlugin" data-asset="^Virgl-1\.0\.apk$" data-fallback-asset="Virgl">
+        <div class="rp-card__head"><h3>VirGLRenderer</h3><span class="range">Gallium vtest</span></div>
+        <p>Mesa's virgl driver: the game's GL calls are forwarded to a virgil test server process. Broad compatibility across versions and mods, at the cost of speed — a fallback when Zink's Vulkan path doesn't work on your GPU.</p>
+        <ul class="rp-tags"><li class="chip chip--round">All versions</li><li class="chip chip--round">FCL · Pojav-style</li></ul>
+        <p class="rp-ver" data-rp-ver>Latest release: …</p>
+        <div class="rp-card__foot">
+          <a class="btn btn--filled btn--sm" data-rp-download target="_blank" rel="noopener noreferrer" href="https://github.com/ShirosakiMio/FCLRendererPlugin/releases/latest"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-download"/></svg><span>Download latest</span></a>
+          <a class="btn btn--text btn--sm" target="_blank" rel="noopener noreferrer" href="https://gitlab.freedesktop.org/virgl/virglrenderer"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-open"/></svg><span>virgl upstream</span></a>
+        </div>
+      </article>
+
+      <article class="rp-card" data-repo="ShirosakiMio/FCLRendererPlugin" data-asset="^Freedreno-1\.0\.apk$" data-fallback-asset="Freedreno">
+        <div class="rp-card__head"><h3>Freedreno (KGSL)</h3><span class="range">Adreno only</span></div>
+        <p>Mesa's Freedreno Gallium3D driver talking to the Qualcomm Adreno KGSL kernel interface directly. Only meaningful on Adreno GPUs, where it can be faster than going through Vulkan — everywhere else it simply won't load.</p>
+        <ul class="rp-tags"><li class="chip chip--round">Adreno only</li><li class="chip chip--round">All versions</li></ul>
+        <p class="rp-ver" data-rp-ver>Latest release: …</p>
+        <div class="rp-card__foot">
+          <a class="btn btn--filled btn--sm" data-rp-download target="_blank" rel="noopener noreferrer" href="https://github.com/ShirosakiMio/FCLRendererPlugin/releases/latest"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-download"/></svg><span>Download latest</span></a>
+          <a class="btn btn--text btn--sm" target="_blank" rel="noopener noreferrer" href="https://gitlab.freedesktop.org/mesa/mesa"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-open"/></svg><span>Mesa upstream</span></a>
+        </div>
+      </article>
+
+      <article class="rp-card" data-repo="ShirosakiMio/FCLRendererPlugin" data-asset="^Mesa\.25.*\.apk" data-fallback-asset="Mesa">
+        <div class="rp-card__head"><h3>Mesa (OSMesa / Kopper)</h3><span class="range">Mesa 23–25 builds</span></div>
+        <p>Plain Mesa builds packaged as plugins (23.1.9, 24.2.7, 24.3.4 and 25.0.0 are in the release) — the OSMesa software stack and Kopper-based Zink variants used as VirGL/Zink backends. Advanced: pick a Mesa version your GPU/driver combo likes.</p>
+        <ul class="rp-tags"><li class="chip chip--round">Advanced</li><li class="chip chip--round">FCL · Pojav-style</li></ul>
+        <p class="rp-ver" data-rp-ver>Latest release: …</p>
+        <div class="rp-card__foot">
+          <a class="btn btn--filled btn--sm" data-rp-download target="_blank" rel="noopener noreferrer" href="https://github.com/ShirosakiMio/FCLRendererPlugin/releases/latest"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-download"/></svg><span>Download latest</span></a>
+          <a class="btn btn--text btn--sm" target="_blank" rel="noopener noreferrer" href="https://github.com/ShirosakiMio/FCLRendererPlugin"><svg class="icon icon-sm" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-github"/></svg><span>All FCL plugins</span></a>
+        </div>
+      </article>
+
+      <article class="rp-card" data-repo="ShirosakiMio/FCLRendererPlugin" data-asset="^ANGLE\.Renderer\.apk$" data-fallback-asset="ANGLE">
+        <div class="rp-card__head"><h3>ANGLE</h3><span class="range">GLES on Vulkan</span></div>
+        <p>Google's ANGLE: translates OpenGL ES calls onto Vulkan (on Android). Some launchers use it under GL4ES/LTW/MobileGlues; this plugin exposes ANGLE itself as a selectable renderer.</p>
+        <ul class="rp-tags"><li class="chip chip--round">FCL · Pojav-style</li><li class="chip chip--round">Needs Vulkan</li></ul>
+        <p class="rp-ver" data-rp-ver>Latest release: …</p>
+        <div class="rp-card__foot">
+          <a class="btn btn--filled btn--sm" data-rp-download target="_blank" rel="noopener noreferrer" href="https://github.com/ShirosakiMio/FCLRendererPlugin/releases/latest"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-download"/></svg><span>Download latest</span></a>
+          <a class="btn btn--text btn--sm" target="_blank" rel="noopener noreferrer" href="https://github.com/FCL-Team/angle-gles"><svg class="icon icon-sm" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-github"/></svg><span>ANGLE source</span></a>
+        </div>
+      </article>
+
+      <article class="rp-card" data-repo="tfgh6/MobileGL-Android-Plugin" data-asset="^MobileGL_UI\.apk$" data-fallback-asset="\.apk$">
+        <div class="rp-card__head"><h3>MobileGL UI</h3><span class="range">Community plugin</span></div>
+        <p>A community Android renderer plugin wrapping MobileGlues with its own settings UI, for FCL, Zalith Launcher 2 and other Pojav-style launchers. An alternative front-end if you prefer not to use upstream MobileGlues' own plugin.</p>
+        <ul class="rp-tags"><li class="chip chip--round">FCL · Zalith 2</li><li class="chip chip--round">Community</li></ul>
+        <p class="rp-ver" data-rp-ver>Latest release: …</p>
+        <div class="rp-card__foot">
+          <a class="btn btn--filled btn--sm" data-rp-download target="_blank" rel="noopener noreferrer" href="https://github.com/tfgh6/MobileGL-Android-Plugin/releases/latest"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-download"/></svg><span>Download latest</span></a>
+          <a class="btn btn--text btn--sm" target="_blank" rel="noopener noreferrer" href="https://github.com/tfgh6/MobileGL-Android-Plugin"><svg class="icon icon-sm" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-github"/></svg><span>Source</span></a>
+        </div>
+      </article>
+
+      <article class="rp-card" data-repo="ThatMG393-2/FOGLTLOGLES-RendererPlugin" data-asset="\.apk$" data-fallback-asset="\.apk$">
+        <div class="rp-card__head"><h3>FOGLTLOGLES</h3><span class="range">Source only</span></div>
+        <p>An OpenGL-to-OpenGL-ES translator packaged as a renderer plugin for FCL, Pojav Glow Worm and Zalith. No prebuilt release yet — the button opens the project so you can build it or check for one.</p>
+        <ul class="rp-tags"><li class="chip chip--round">FCL · PGW · Zalith</li><li class="chip chip--round">No release yet</li></ul>
+        <p class="rp-ver" data-rp-ver>Latest release: …</p>
+        <div class="rp-card__foot">
+          <a class="btn btn--filled btn--sm" data-rp-download target="_blank" rel="noopener noreferrer" href="https://github.com/ThatMG393-2/FOGLTLOGLES-RendererPlugin"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-download"/></svg><span>View project</span></a>
+          <a class="btn btn--text btn--sm" target="_blank" rel="noopener noreferrer" href="https://github.com/ThatMG393-2/FOGLTLOGLES-RendererPlugin"><svg class="icon icon-sm" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-github"/></svg><span>Source</span></a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="rp-more" aria-labelledby="rp-more-title">
+    <h2 class="title-lg rp-h" id="rp-more-title">Built into launchers (no plugin needed)</h2>
+    <div class="panel">
+      <ul class="rp-builtins">
+        <li><b>Holy GL4ES</b><span>Fastest GL 2.1 path, ≤1.21.5 — built into Copper, Zalith and FCL.</span></li>
+        <li><b>LTW</b><span>GL3-on-GLES3, fast + compatible — built into Copper and MojoLauncher.</span></li>
+        <li><b>MobileGlues + SFPEW layer</b><span>GL→GLES 3.2, with SFPEW supplying the legacy fixed pipeline for pre-1.17 — built into Copper and FCL.</span></li>
+        <li><b>Zink / Legacy Zink</b><span>Mesa GL-over-Vulkan, widest compatibility, slow — built into Copper, Zalith (Kopper Zink) and FCL.</span></li>
+        <li><b>Freedreno (KGSL)</b><span>Direct Adreno driver — built into Copper and Zalith.</span></li>
+        <li><b>Mesa (DRM)</b><span>Advanced Mesa stacks — built into Copper.</span></li>
+        <li><b>VGPU</b><span>FCL's virtual GPU renderer, capped at Minecraft 1.16.5 — built into FCL only.</span></li>
+        <li><b>Pojav VirGL</b><span>The original PojavLauncher VirGL renderer from the Pojav zink/gl4es era — superseded by the VirGLRenderer plugin above.</span></li>
+      </ul>
+      <p class="note" style="margin-top:1rem">More community experiments come and go (for example Sentrix for Zalith/TurboCraft and a Mali-G615-tuned Zalith plugin). Treat them as experimental: check each project's releases and source before installing, and prefer the official builds above.</p>
+    </div>
+  </section>
+
+  <section class="wrap outro reveal" style="margin-top:3rem">
+    <h2 class="headline rv in">Not sure which to pick?</h2>
+    <p class="rv in">Start with what's built in: Holy GL4ES for max FPS on vanilla/OptiFine, LTW or MobileGlues for Sodium and shaders. Reach for a plugin only when a game or mod demands it.</p>
+    <a class="btn btn--filled btn--lg rv in" href="wiki/faq/renderers.html"><svg class="icon" aria-hidden="true"><use href="#i-tune"/></svg><span>Renderer guide</span></a>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer__in">
+    <div class="footer__row">
+      <nav aria-label="Footer">
+        <a href="https://github.com/CopperLauncher/Copper-Android" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://dsc.gg/CopperLauncher" target="_blank" rel="noopener noreferrer">Discord</a>
+        <a href="wiki/index.html">Wiki</a>
+        <a href="renderers.html">Renderer plugins</a>
+        <a href="index.html#credits">Credits</a>
+      </nav>
+      <p class="fine">© 2026 CopperLauncher · Renderer plugins belong to their respective projects — downloads come straight from their GitHub releases.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="renderers.js"></script>
+</body>
+</html>
